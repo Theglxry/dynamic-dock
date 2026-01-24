@@ -20,7 +20,8 @@
 }
 
 body {
-  background-image: url('/images/app-bg-image.jpg');
+  background-image: url('/images/app-bg-image-3.jpg');
+  /* /Users/mac/Desktop/Tech-world/PERSONAL/web-development/playground/IN-PROGRESS/dynamic-dock/public/images/app-bg-image-3.jpg */
   background-position: center;
   background-size: cover;
   color: var(--foreground);
@@ -82,4 +83,20 @@ body {
 
 .animate-float {
   animation: float 4s ease-in-out infinite;
+}
+
+.spinning-cog {
+  /* Animation: name duration timing-function iteration-count */
+  animation: spin 10s linear infinite;
+  /* Ensures the cog spins around its true center */
+  transform-origin: center;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
