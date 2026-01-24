@@ -39,8 +39,8 @@ export default function Home() {
                     width: activeItemId === item.id && item.itemComp ? "auto" : "56px"
                   }}
                   transition={{
-                    duration: 0.8,
-                    ease: [0.25, 0.1, 0.25, 1] 
+                    duration: 1,
+                    ease: [0.25, 0.1, 0.25, 1]
                   }}
                 >
                   <div className="relative flex w-12 h-20 shrink-0">
@@ -50,14 +50,37 @@ export default function Home() {
                     <img src={item.itemIcon} alt={item.itemName} className="w-full h-full transition-all duration-200 hover:scale-125" />
                   </div>
 
-                  <AnimatePresence>
+                  {/* <AnimatePresence>
                     {activeItemId === item.id && item.itemComp && (
                       <motion.div
                         initial={{ opacity: 0, width: 0 }}
                         animate={{ opacity: 1, width: "auto" }}
                         exit={{ opacity: 0, width: 0 }}
                         transition={{
-                          duration: 0.3,
+                          duration: 2,
+                          ease: [0.4, 0, 0.2, 1],
+                        }}
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        {item.itemComp}
+                      </motion.div>
+                    )}
+                  </AnimatePresence> */}
+                  <AnimatePresence>
+                    {activeItemId === item.id && item.itemComp && (
+                      <motion.div
+                        initial={{ opacity: 0, width: 0 }}
+                        animate={{ opacity: 1, width: "auto" }}
+                        exit={{
+                          opacity: 0,
+                          width: 0,
+                          transition: {
+                            duration: 0.1,
+                            ease: "easeIn",
+                          },
+                        }}
+                        transition={{
+                          duration: 0.8,
                           ease: [0.4, 0, 0.2, 1],
                         }}
                         onClick={(e) => e.stopPropagation()}

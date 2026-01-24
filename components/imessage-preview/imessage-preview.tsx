@@ -112,7 +112,6 @@ const ImessagePreview = () => {
       </motion.div>
 
 
-      {/* <ChevronDown className="absolute -bottom-1/3 left-1/2 -translate-x-1/2  w-10 h-10 bg-message-gradient     border-white/30 text-black/40 " /> */}
 
     </>
   );
